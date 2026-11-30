@@ -8,7 +8,7 @@ message: 'To cite bibliometrix in publications, please use:'
 type: software
 license: GPL-3.0-only
 title: 'bibliometrix: Comprehensive Science Mapping Analysis'
-version: 5.5.0.9000
+version: 5.6.0
 doi: 10.1016/j.joi.2017.08.007
 identifiers:
 - type: doi

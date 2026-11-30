@@ -1,4 +1,4 @@
-# bibliometrix (development version)
+# bibliometrix 5.6.0
 
 ## New Features
 - **Biblioshiny: Bibliographic Coupling is back in the menu**: the Clustering by Coupling page had been taken out of the sidebar, so Biblioshiny 5.5.0 offered no bibliographic coupling analysis. A new **Coupling** menu holds **Bibliographic Coupling**, the coupling network of documents (by references), authors or sources (`biblioNetwork(analysis = "coupling")` drawn by `networkPlot()`), with the layout, clustering, normalisation and graphical options of the other networks. For documents, the node tooltips and the Clusters table show the title, authors and DOI of each paper. The page has a Biblio AI tab and an Info & References tab, and the menu is hidden when the collection has no cited references.

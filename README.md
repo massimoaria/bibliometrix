@@ -462,7 +462,7 @@ The **biblioAnalysis** function returns an object of class
 - Most productive authors
 - Most cited manuscripts
 - Most productive countries
-- Total citations per country  
+- Total citations per country\
 - Most relevant sources (journals)
 - Most frequent keywords
 
@@ -671,12 +671,12 @@ dplyr::glimpse(authorInfo)
 #> $ full_name                   <chr> "Massimo Aria"
 #> $ ids                         <list> <"https://openalex.org/A5069892096", "https://orcid.org/0000-0002-8517-9411", "htt…
 #> $ orcid                       <chr> "https://orcid.org/0000-0002-8517-9411"
-#> $ works_count                 <int> 241
-#> $ cited_by_count              <int> 21269
+#> $ works_count                 <int> 240
+#> $ cited_by_count              <int> 30416
 #> $ counts_by_year              <list> [<data.frame[23 x 4]>]
-#> $ `2yr_mean_citedness`        <dbl> 3.984127
-#> $ h_index                     <int> 38
-#> $ i10_index                   <int> 102
+#> $ `2yr_mean_citedness`        <dbl> 6.15625
+#> $ h_index                     <int> 43
+#> $ i10_index                   <int> 118
 #> $ last_known_institutions     <list> [<data.frame[1 x 6]>]
 #> $ topics                      <list> [<tbl_df[20 x 5]>]
 #> $ works_api_url               <chr> "https://api.openalex.org/works?filter=author.id:A5069892096"
@@ -690,7 +690,7 @@ dplyr::glimpse(authorInfo)
 #> $ affiliation_raw             <chr> "Department of Economics and Statistics, Università degli Studi di Napoli Federico…
 #> $ source_doi                  <chr> "10.1016/j.joi.2017.08.007"
 #> $ source_title                <chr> "bibliometrix : An R-tool for comprehensive science mapping analysis"
-#> $ query_timestamp             <dttm> 2026-10-12 13:35:04
+#> $ query_timestamp             <dttm> 2026-11-30 15:08:44
 ```
 
 This function provides comprehensive author profiles including:
@@ -773,7 +773,7 @@ bibliometric networks from a bibliographic data frame:
 
 **Analysis types:** - **Coupling**: Documents sharing references -
 **Co-citation**: References cited together - **Co-occurrences**:
-Keywords or terms appearing together  
+Keywords or terms appearing together\
 - **Collaboration**: Co-authorship patterns
 
 **Network levels:** - Authors - References - Sources (journals) -
@@ -1111,7 +1111,7 @@ histResults <- histNetwork(M, sep = ";")
 #> 
 #> Analyzing 62646 reference items...
 #> 
-#> Found 422 documents with no empty Local Citations (LCS)
+#> Found 425 documents with no empty Local Citations (LCS)
 
 # Plot a historical citation network
 net <- histPlot(histResults, n = 20, size = FALSE, label = "short")

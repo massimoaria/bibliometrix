@@ -37,3 +37,4 @@ revdep/checks.noindex/
 revdep/library.noindex/
 revdep/data.sqlite
 dev/
+tests/testthat/Rplots.pdf

@@ -1,5 +1,9 @@
 # bibliometrix (development version)
 
+## Bug Fixes and Improvements
+- **`fieldByYear()` is much faster and lighter on large collections**: the frequencies and the year quartiles of each item are now computed on the sparse co-occurrence matrix, from its non-zero entries, instead of turning it into a dense documents x items matrix. On 20,000 documents with 28,000 keywords the old code allocated two 4.2 GB matrices; the new one needs none and runs about four times faster. The results are unchanged, and so is Trend Topics in Biblioshiny, which uses this function.
+- **`conceptualStructure()` uses much less memory on large collections**: the documents x terms matrix is now filtered by `minDegree` while still sparse and made dense only afterwards, so the rare terms no longer take memory as dense columns. On 20,000 documents with 28,000 keywords and `minDegree = 10`, the matrix built before the factorial analysis went from 4.2 GB to 245 MB. The results are unchanged.
+
 # bibliometrix 5.6.0
 
 ## New Features

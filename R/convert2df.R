@@ -225,6 +225,10 @@ convert2df <- function(
   # column, for every source, before AU/CR normalisation and SR.
   M <- .norm_spaces_df(M)
 
+  # "Industry 4.0" exported by Web of Science as "Industry 4; 0": two keywords, one
+  # of them "0". Join the number back to its keyword (see splitNumbers.R).
+  M <- .rejoin_split_numbers_df(M)
+
   if ("PY" %in% names(M)) {
     M$PY <- as.numeric(M$PY)
   } else {

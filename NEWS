@@ -1,4 +1,11 @@
-bibliometrix V.5.6.0 (development version)
+bibliometrix V.5.6.0.9000 (development version)
+
+Bug Fixes and Improvements
+- Keywords with a version number are no longer split at the point. Web of Science exports some author keywords as "Industry 4; 0" instead of "Industry 4.0", which was read as two keywords, INDUSTRY 4 and 0, and the thematic map showed "0" as a term of its own. convert2df() now joins back, in DE and ID, a term of one or two digits to the term before it when that term ends with a word and a number of one or two digits (INDUSTRY 4; 0 becomes INDUSTRY 4.0). KW_Merged is built from the repaired columns and DE_raw keeps the exported text. COVID-19; 2020 and JEL codes such as Q01; 030 stay apart. Collections imported earlier have to be imported again to benefit.
+- fieldByYear() is much faster and lighter on large collections: the frequencies and the year quartiles of each item are now computed on the sparse co-occurrence matrix, from its non-zero entries, instead of turning it into a dense documents x items matrix. On 20,000 documents with 28,000 keywords the old code allocated two 4.2 GB matrices; the new one needs none and runs about four times faster. The results are unchanged, and so is Trend Topics in Biblioshiny, which uses this function.
+- conceptualStructure() uses much less memory on large collections: the documents x terms matrix is now filtered by minDegree while still sparse and made dense only afterwards, so the rare terms no longer take memory as dense columns. On 20,000 documents with 28,000 keywords and minDegree = 10, the matrix built before the factorial analysis went from 4.2 GB to 245 MB. The results are unchanged.
+
+bibliometrix V.5.6.0
 
 New Features
 - Biblioshiny: Bibliographic Coupling is back in the menu: the Clustering by Coupling page had been taken out of the sidebar, so Biblioshiny 5.5.0 offered no bibliographic coupling analysis. A new Coupling menu holds Bibliographic Coupling, the coupling network of documents (by references), authors or sources (biblioNetwork(analysis = "coupling") drawn by networkPlot()), with the layout, clustering, normalisation and graphical options of the other networks. For documents, the node tooltips and the Clusters table show the title, authors and DOI of each paper. The page has a Biblio AI tab and an Info & References tab, and the menu is hidden when the collection has no cited references.

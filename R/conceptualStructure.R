@@ -92,7 +92,7 @@ conceptualStructure <- function(M, field = "ID", ngrams = 1, method = "MCA", qua
       #
       # each row represents a manuscript
       # each column represents a keyword (1 if present, 0 if absent in a document)
-      CW <- cocMatrix(M, Field = "ID", type = "matrix", sep = ";", binary = binary, remove.terms = remove.terms, synonyms = synonyms)
+      CW <- cocMatrix(M, Field = "ID", type = "sparse", sep = ";", binary = binary, remove.terms = remove.terms, synonyms = synonyms)
       # Define minimum degree (number of occurrences of each Keyword)
       CW <- CW[, colSums(CW) >= minDegree]
       # Delete empty rows
@@ -100,7 +100,7 @@ conceptualStructure <- function(M, field = "ID", ngrams = 1, method = "MCA", qua
       CW <- CW[rowSums(CW) > 0, ]
     },
     DE = {
-      CW <- cocMatrix(M, Field = "DE", type = "matrix", sep = ";", binary = binary, remove.terms = remove.terms, synonyms = synonyms)
+      CW <- cocMatrix(M, Field = "DE", type = "sparse", sep = ";", binary = binary, remove.terms = remove.terms, synonyms = synonyms)
       # Define minimum degree (number of occurrences of each Keyword)
       CW <- CW[, colSums(CW) >= minDegree]
       # Delete empty rows
@@ -108,7 +108,7 @@ conceptualStructure <- function(M, field = "ID", ngrams = 1, method = "MCA", qua
       CW <- CW[, !(colnames(CW) %in% "NA")]
     },
     KW_Merged = {
-      CW <- cocMatrix(M, Field = "KW_Merged", type = "matrix", sep = ";", binary = binary, remove.terms = remove.terms, synonyms = synonyms)
+      CW <- cocMatrix(M, Field = "KW_Merged", type = "sparse", sep = ";", binary = binary, remove.terms = remove.terms, synonyms = synonyms)
       # Define minimum degree (number of occurrences of each Keyword)
       CW <- CW[, colSums(CW) >= minDegree]
       # Delete empty rows
@@ -118,7 +118,7 @@ conceptualStructure <- function(M, field = "ID", ngrams = 1, method = "MCA", qua
     ID_TM = {
       M <- termExtraction(M, Field = "ID", remove.numbers = TRUE, stemming = stemming, language = "english", remove.terms = remove.terms, synonyms = synonyms, keep.terms = NULL, verbose = FALSE)
 
-      CW <- cocMatrix(M, Field = "ID_TM", type = "matrix", sep = ";", binary = binary)
+      CW <- cocMatrix(M, Field = "ID_TM", type = "sparse", sep = ";", binary = binary)
       # Define minimum degree (number of occurrences of each Keyword)
       CW <- CW[, colSums(CW) >= minDegree]
       CW <- CW[, !(colnames(CW) %in% "NA")]
@@ -128,7 +128,7 @@ conceptualStructure <- function(M, field = "ID", ngrams = 1, method = "MCA", qua
     DE_TM = {
       M <- termExtraction(M, Field = "DE", remove.numbers = TRUE, stemming = stemming, language = "english", remove.terms = remove.terms, synonyms = synonyms, keep.terms = NULL, verbose = FALSE)
 
-      CW <- cocMatrix(M, Field = "DE_TM", type = "matrix", sep = ";", binary = binary)
+      CW <- cocMatrix(M, Field = "DE_TM", type = "sparse", sep = ";", binary = binary)
       # Define minimum degree (number of occurrences of each Keyword)
       CW <- CW[, colSums(CW) >= minDegree]
       # Delete empty rows
@@ -138,7 +138,7 @@ conceptualStructure <- function(M, field = "ID", ngrams = 1, method = "MCA", qua
     TI = {
       M <- termExtraction(M, Field = "TI", remove.numbers = TRUE, stemming = stemming, language = "english", remove.terms = remove.terms, synonyms = synonyms, keep.terms = NULL, verbose = FALSE, ngrams = ngrams)
 
-      CW <- cocMatrix(M, Field = "TI_TM", type = "matrix", sep = ";", binary = binary)
+      CW <- cocMatrix(M, Field = "TI_TM", type = "sparse", sep = ";", binary = binary)
       # Define minimum degree (number of occurrences of each Keyword)
       CW <- CW[, colSums(CW) >= minDegree]
       # Delete empty rows
@@ -148,7 +148,7 @@ conceptualStructure <- function(M, field = "ID", ngrams = 1, method = "MCA", qua
     AB = {
       M <- termExtraction(M, Field = "AB", remove.numbers = TRUE, stemming = stemming, language = "english", remove.terms = remove.terms, synonyms = synonyms, keep.terms = NULL, verbose = FALSE, ngrams = ngrams)
 
-      CW <- cocMatrix(M, Field = "AB_TM", type = "matrix", sep = ";", binary = binary)
+      CW <- cocMatrix(M, Field = "AB_TM", type = "sparse", sep = ";", binary = binary)
       # Define minimum degree (number of occurrences of each Keyword)
       CW <- CW[, colSums(CW) >= minDegree]
       # Delete empty rows
@@ -158,6 +158,9 @@ conceptualStructure <- function(M, field = "ID", ngrams = 1, method = "MCA", qua
       # CW=data.frame(apply(CW,2,factor))
     }
   )
+  # The matrix is filtered while still sparse and made dense only now, so the
+  # rare terms dropped by minDegree never take memory as dense columns.
+  CW <- as.matrix(CW)
 
   colnames(CW) <- label <- tolower(colnames(CW))
   rownames(CW) <- tolower(rownames(CW))

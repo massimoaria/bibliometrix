@@ -14,6 +14,29 @@ test_that("fieldByYear genera output con grafico", {
   expect_true("graph" %in% names(res))
 })
 
+test_that("fieldByYear quartiles match the year distribution of each item", {
+  skip_if_not_installed("bibliometrixData")
+  data(management, package = "bibliometrixData")
+  res <- fieldByYear(management, field = "DE", graph = FALSE)
+  A <- as.matrix(cocMatrix(management, Field = "DE", binary = FALSE))
+
+  expect_equal(nrow(res$df), ncol(A))
+  expect_equal(unname(res$df$freq), unname(colSums(A)))
+
+  # direct computation on a sample of items, frequent and rare
+  items <- c(names(sort(colSums(A), decreasing = TRUE))[1:5], colnames(A)[c(1, 50, 500)])
+  for (it in items) {
+    expected <- round(quantile(rep(management$PY, A[, it]), c(0.25, 0.5, 0.75),
+      na.rm = TRUE, names = FALSE
+    ))
+    row <- res$df[res$df$item == it, ]
+    expect_equal(c(row$year_q1, row$year_med, row$year_q3), expected, info = it)
+  }
+
+  expect_true(all(res$df_graph$freq >= 2))
+  expect_true(all(table(res$df_graph$year_med) <= 5))
+})
+
 test_that("authorProdOverTime produce risultati corretti", {
   skip_on_cran()
   skip_if_not_installed("bibliometrixData")

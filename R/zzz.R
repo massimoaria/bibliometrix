@@ -241,7 +241,6 @@ utils::globalVariables(c("matches", "KW_Merged"))
 #' @importFrom Matrix tcrossprod
 #' @importFrom Matrix tril
 #' @importFrom Matrix triu
-#' @importFrom Matrix uniqTsparse
 #' @importFrom Matrix unpack
 #' @importFrom Matrix update
 #' @importFrom Matrix updown

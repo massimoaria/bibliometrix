@@ -1142,7 +1142,7 @@ body <- dashboardBody(
                 column(
                   3,
                   fluidRow(
-                    box(
+                    shinydashboard::box(
                       width = "100%",
                       status = "primary",
                       solidHeader = TRUE,
@@ -1530,7 +1530,7 @@ body <- dashboardBody(
                 column(
                   3,
                   fluidRow(
-                    box(
+                    shinydashboard::box(
                       width = "100%",
                       h3(strong("Load Collections")),
                       helpText(em(
@@ -1646,7 +1646,7 @@ body <- dashboardBody(
               width = 9,
 
               # Summary Statistics Box
-              box(
+              shinydashboard::box(
                 title = "Matching Statistics",
                 width = NULL,
                 status = "primary",
@@ -1677,7 +1677,7 @@ body <- dashboardBody(
               ),
 
               # Manual Merge Controls - Above the table
-              box(
+              shinydashboard::box(
                 title = "Manual Merge",
                 width = NULL,
                 status = "info",
@@ -1741,7 +1741,7 @@ body <- dashboardBody(
               ),
 
               # Top Citations Box
-              box(
+              shinydashboard::box(
                 title = "Top Cited References (After Normalization)",
                 width = NULL,
                 status = "primary",
@@ -1757,7 +1757,7 @@ body <- dashboardBody(
               ),
 
               # Variants Example Box
-              box(
+              shinydashboard::box(
                 title = "Citation Variants Examples",
                 width = NULL,
                 status = "warning",
@@ -1777,7 +1777,7 @@ body <- dashboardBody(
               width = 3,
 
               # Matching Options Box - with ID for collapse control
-              box(
+              shinydashboard::box(
                 id = "refMatch_optionsBox",
                 title = "Matching Options",
                 width = NULL,
@@ -1846,7 +1846,7 @@ body <- dashboardBody(
               shinyjs::hidden(
                 div(
                   id = "refMatch_loadingIndicator",
-                  box(
+                  shinydashboard::box(
                     title = NULL,
                     width = NULL,
                     status = "info",
@@ -1875,7 +1875,7 @@ body <- dashboardBody(
               ),
 
               # Apply/Reset Box
-              box(
+              shinydashboard::box(
                 title = "Apply to Data",
                 width = NULL,
                 status = "warning",
@@ -1915,7 +1915,7 @@ body <- dashboardBody(
               ),
 
               # Export Options Box
-              box(
+              shinydashboard::box(
                 title = "Export Results",
                 width = NULL,
                 status = "success",
@@ -1966,7 +1966,7 @@ body <- dashboardBody(
               ),
 
               # Advanced Options Box
-              box(
+              shinydashboard::box(
                 title = "Advanced Options",
                 width = NULL,
                 status = "info",
@@ -2026,7 +2026,7 @@ body <- dashboardBody(
           tabPanel(
             "Filter List",
             fluidRow(
-              column(4, box(h6(htmlOutput("textDim")), width = "100%")),
+              column(4, shinydashboard::box(h6(htmlOutput("textDim")), width = "100%")),
               column(
                 2,
                 div(
@@ -2080,7 +2080,7 @@ body <- dashboardBody(
               column(
                 3,
                 fluidRow(
-                  box(
+                  shinydashboard::box(
                     title = "1. General",
                     width = 12,
                     solidHeader = TRUE,
@@ -2117,7 +2117,7 @@ body <- dashboardBody(
               column(
                 3,
                 fluidRow(
-                  box(
+                  shinydashboard::box(
                     title = "2. (J) Journal",
                     width = 12,
                     solidHeader = TRUE,
@@ -2153,7 +2153,7 @@ body <- dashboardBody(
               column(
                 3,
                 fluidRow(
-                  box(
+                  shinydashboard::box(
                     title = "3. (AU) Author's Country",
                     width = 12,
                     solidHeader = TRUE,
@@ -2196,7 +2196,7 @@ body <- dashboardBody(
               column(
                 3,
                 fluidRow(
-                  box(
+                  shinydashboard::box(
                     title = "4. (DOC) Documents",
                     width = 12,
                     solidHeader = TRUE,
@@ -2291,7 +2291,7 @@ body <- dashboardBody(
             fluidRow(
               column(
                 8,
-                box(
+                shinydashboard::box(
                   title = "PRISMA Flow Diagram",
                   width = 12,
                   solidHeader = TRUE,
@@ -2303,7 +2303,7 @@ body <- dashboardBody(
               ),
               column(
                 4,
-                box(
+                shinydashboard::box(
                   title = "Identification",
                   width = 12,
                   solidHeader = TRUE,
@@ -2341,7 +2341,7 @@ body <- dashboardBody(
                     min = 0
                   )
                 ),
-                box(
+                shinydashboard::box(
                   title = "Screening & Eligibility Steps",
                   width = 12,
                   solidHeader = TRUE,
@@ -3797,7 +3797,7 @@ body <- dashboardBody(
         column(
           3,
           div(
-            box(
+            shinydashboard::box(
               width = 12,
               # div(h3(strong(em("----"))), style = "margin-top:-57px"),
               # tags$hr(),
@@ -5901,7 +5901,7 @@ body <- dashboardBody(
                 ),
 
                 # Text Editing Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("edit", style = "margin-right: 5px;"),
                     strong("Text Editing"),
@@ -6168,7 +6168,7 @@ body <- dashboardBody(
                 ),
 
                 # Text Editing Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("edit", style = "margin-right: 5px;"),
                     strong("Text Editing"),
@@ -6284,7 +6284,7 @@ body <- dashboardBody(
                 # ============================================
                 # PARAMETERS BOX
                 # ============================================
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("sliders", style = "margin-right: 5px;"),
                     strong("Parameters"),
@@ -6584,7 +6584,7 @@ body <- dashboardBody(
                 ),
 
                 # Text Editing Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("edit", style = "margin-right: 5px;"),
                     strong("Text Editing"),
@@ -6835,7 +6835,7 @@ body <- dashboardBody(
                 ),
 
                 # Text Editing Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("edit", style = "margin-right: 5px;"),
                     strong("Text Editing"),
@@ -6951,7 +6951,7 @@ body <- dashboardBody(
                 # ============================================
                 # PARAMETERS BOX
                 # ============================================
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("sliders", style = "margin-right: 5px;"),
                     strong("Parameters"),
@@ -7149,7 +7149,7 @@ body <- dashboardBody(
                 ),
 
                 # Text Editing Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("edit", style = "margin-right: 5px;"),
                     strong("Text Editing"),
@@ -7265,7 +7265,7 @@ body <- dashboardBody(
                 # ============================================
                 # PARAMETERS BOX
                 # ============================================
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("sliders", style = "margin-right: 5px;"),
                     strong("Parameters"),
@@ -7452,7 +7452,7 @@ body <- dashboardBody(
                   selected = "documents"
                 ),
                 " ",
-                box(
+                shinydashboard::box(
                   title = p(
                     strong("Parameters"),
                     style = "font-size:16px;color:black;"
@@ -8128,7 +8128,7 @@ body <- dashboardBody(
                 ),
 
                 # Text Editing Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("edit", style = "margin-right: 5px;"),
                     strong("Text Editing"),
@@ -8242,7 +8242,7 @@ body <- dashboardBody(
                 ),
 
                 # Method Parameters Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("cogs", style = "margin-right: 5px;"),
                     strong("Method Parameters"),
@@ -8405,7 +8405,7 @@ body <- dashboardBody(
                 ),
 
                 # Graphical Parameters Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("palette", style = "margin-right: 5px;"),
                     strong("Graphical Parameters"),
@@ -8830,7 +8830,7 @@ body <- dashboardBody(
                 ),
 
                 # Text Editing Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("edit", style = "margin-right: 5px;"),
                     strong("Text Editing"),
@@ -8944,7 +8944,7 @@ body <- dashboardBody(
                 ),
 
                 # Parameters Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("cogs", style = "margin-right: 5px;"),
                     strong("Parameters"),
@@ -9257,7 +9257,7 @@ body <- dashboardBody(
                 ),
 
                 # Text Editing Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("edit", style = "margin-right: 5px;"),
                     strong("Text Editing"),
@@ -9371,7 +9371,7 @@ body <- dashboardBody(
                 ),
 
                 # Parameters Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("cogs", style = "margin-right: 5px;"),
                     strong("Parameters"),
@@ -9530,7 +9530,7 @@ body <- dashboardBody(
                 ),
 
                 # Time Slices Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("clock", style = "margin-right: 5px;"),
                     strong("Time Slices"),
@@ -9908,7 +9908,7 @@ body <- dashboardBody(
                 ),
 
                 # Text Editing Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("edit", style = "margin-right: 5px;"),
                     strong("Text Editing"),
@@ -10022,7 +10022,7 @@ body <- dashboardBody(
                 ),
 
                 # Method Parameters Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("cogs", style = "margin-right: 5px;"),
                     strong("Method Parameters"),
@@ -10074,7 +10074,7 @@ body <- dashboardBody(
                 ),
 
                 # Graphical Parameters Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("palette", style = "margin-right: 5px;"),
                     strong("Graphical Parameters"),
@@ -10276,7 +10276,7 @@ body <- dashboardBody(
                 ),
 
                 # Method Parameters Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("cogs", style = "margin-right: 5px;"),
                     strong("Method Parameters"),
@@ -10424,7 +10424,7 @@ body <- dashboardBody(
                 ),
 
                 # Graphical Parameters Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("palette", style = "margin-right: 5px;"),
                     strong("Graphical Parameters"),
@@ -10757,7 +10757,7 @@ body <- dashboardBody(
                 ),
 
                 # Graphical Parameters Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("palette", style = "margin-right: 5px;"),
                     strong("Graphical Parameters"),
@@ -11010,7 +11010,7 @@ body <- dashboardBody(
                 # ============================================
                 # METHOD PARAMETERS BOX
                 # ============================================
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("cogs", style = "margin-right: 5px;"),
                     strong("Method Parameters"),
@@ -11192,7 +11192,7 @@ body <- dashboardBody(
                 # ============================================
                 # GRAPHICAL PARAMETERS BOX
                 # ============================================
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("palette", style = "margin-right: 5px;"),
                     strong("Graphical Parameters"),
@@ -11589,7 +11589,7 @@ body <- dashboardBody(
                 br(),
 
                 # Method Parameters Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("cogs", style = "margin-right: 5px;"),
                     strong("Method Parameters"),
@@ -11617,7 +11617,7 @@ body <- dashboardBody(
                 ),
 
                 # Graphical Parameters Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("palette", style = "margin-right: 5px;"),
                     strong("Graphical Parameters"),
@@ -11706,7 +11706,7 @@ body <- dashboardBody(
           column(
             6,
             offset = 1,
-            box(
+            shinydashboard::box(
               title = strong(
                 "Select results to include in the Report",
                 style = "font-size:20px;color:white;"
@@ -11830,7 +11830,7 @@ body <- dashboardBody(
           column(
             4,
             fluidRow(
-              box(
+              shinydashboard::box(
                 width = 12,
                 div(
                   h3(strong(em("Export a corpus for TALL"))),

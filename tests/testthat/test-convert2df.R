@@ -388,3 +388,42 @@ test_that("convert2df merges author variants split by Unicode spaces", {
   expect_equal(unname(res[["ABU AFIFA M"]]), 8)
   expect_equal(sum(grepl("AFIFA", names(res))), 1)
 })
+
+test_that(".rejoin_split_numbers joins a number split from its keyword", {
+  f <- bibliometrix:::.rejoin_split_numbers
+  expect_equal(f("PROCESS MODELING; INDUSTRY 4; 0; DIGITAL TRANSFORMATION"),
+               "PROCESS MODELING; INDUSTRY 4.0; DIGITAL TRANSFORMATION")
+  expect_equal(f("BIG DATA; INDUSTRY 4; 0"), "BIG DATA; INDUSTRY 4.0")
+  expect_equal(f("INDUSTRY 4;0;SOCIETY 5; 0"), "INDUSTRY 4.0;SOCIETY 5.0")
+  expect_equal(f("Web 2; 0; Agriculture 4; 0"), "Web 2.0; Agriculture 4.0")
+  # keywords that only look alike stay apart
+  x <- c("INDUSTRY 4.0; BIG DATA", "COVID-19; 2020; PANDEMIC", "PHASE 2; 3D PRINTING",
+         "INDUSTRY 4; 0A", "LEVEL 1; 0.5", NA, "", "SDG 3", "ANALYSIS; Q01; 030; M15",
+         "ISO 9001; 14001", "4; 0")
+  expect_identical(f(x), x)
+})
+
+test_that("convert2df joins a keyword Web of Science split at the point", {
+  # Web of Science exports "Industry 4.0" as "Industry 4; 0" in some records:
+  # read with ";" that was two keywords, INDUSTRY 4 and 0.
+  rec <- c("FN Clarivate Analytics Web of Science", "VR 1.0",
+           "PT J", "AU Rossi, M", "AF Rossi, Mario",
+           "C1 [Rossi, Mario] Univ Naples, Naples, Italy.",
+           "RP Rossi, M (corresponding author), Univ Naples, Naples, Italy.",
+           "TI A study", "SO JOURNAL OF TESTS",
+           "DE Industry 4; 0; Big data", "ID SMART FACTORY; INDUSTRY 4; 0",
+           "PY 2021", "TC 3", "UT WOS:000000000000001", "ER",
+           "PT J", "AU Bianchi, L", "AF Bianchi, Luca",
+           "C1 [Bianchi, Luca] Univ Rome, Rome, Italy.",
+           "RP Bianchi, L (corresponding author), Univ Rome, Rome, Italy.",
+           "TI Another study", "SO JOURNAL OF TESTS",
+           "DE Industry 4.0; Lean", "PY 2022", "TC 1", "UT WOS:000000000000002", "ER", "EF")
+  tf <- tempfile(fileext = ".txt"); writeLines(rec, tf)
+  M <- suppressWarnings(suppressMessages(convert2df(tf, dbsource = "wos", format = "plaintext")))
+  expect_equal(unname(M$DE), c("INDUSTRY 4.0; BIG DATA", "INDUSTRY 4.0; LEAN"))
+  expect_equal(unname(M$ID[1]), "SMART FACTORY; INDUSTRY 4.0")
+  kw <- trimws(unlist(strsplit(M$DE, ";")))
+  expect_false("0" %in% kw)
+  expect_equal(sum(kw == "INDUSTRY 4.0"), 2)
+  expect_match(M$DE_raw[1], "Industry 4; 0", fixed = TRUE)
+})

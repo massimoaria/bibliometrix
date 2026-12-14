@@ -45,19 +45,28 @@ fieldByYear <- function(M,
                         dynamic.plot = FALSE,
                         graph = TRUE) {
   A <- cocMatrix(M, Field = field, binary = FALSE, remove.terms = remove.terms, synonyms = synonyms)
-  n <- colSums(as.array(A))
+  A <- methods::as(A, "CsparseMatrix")
+  n <- Matrix::colSums(A)
 
-  # A=tdIdf(A)
+  # Quartiles of the publication years of each item, weighted by its counts.
+  # Working on the non-zero triplets (document i, item j, count x) keeps the
+  # cost proportional to the occurrences instead of documents x items.
+  tr <- Matrix::summary(A)
+  py <- M$PY[tr$i]
+  idx <- split(seq_along(tr$j), factor(tr$j, levels = seq_len(ncol(A))))
+  q <- vapply(idx, function(k) {
+    round(stats::quantile(rep(py[k], tr$x[k]), c(0.25, 0.50, 0.75),
+      na.rm = TRUE, names = FALSE
+    ))
+  }, numeric(3), USE.NAMES = FALSE)
 
-
-  trend_med <- apply(A, 2, function(x) {
-    round(quantile(rep(M$PY, x), c(0.25, 0.50, 0.75), na.rm = TRUE))
-  })
-
-  trend_med <- as_tibble(t(trend_med)) %>%
-    rename("year_q1" = "25%", "year_med" = "50%", "year_q3" = "75%") %>%
-    mutate(item = rownames(t(trend_med)), freq = n) %>%
-    relocate(c(item, freq), year_q1)
+  trend_med <- tibble(
+    item = colnames(A),
+    freq = n,
+    year_q1 = q[1, ],
+    year_med = q[2, ],
+    year_q3 = q[3, ]
+  )
 
   # if timespan is null, timespan is set to the whole period
   if (is.null(timespan) | length(timespan) != 2) {

@@ -7826,7 +7826,7 @@ body <- dashboardBody(
                 ),
 
                 # Text Editing Box (topic layer)
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("edit", style = "margin-right: 5px;"),
                     strong("Text Editing"),
@@ -7890,7 +7890,7 @@ body <- dashboardBody(
                 ),
 
                 # Roots and themes Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("sliders", style = "margin-right: 5px;"),
                     strong("Roots and Themes"),
@@ -7927,7 +7927,7 @@ body <- dashboardBody(
                 ),
 
                 # Evolution Box
-                box(
+                shinydashboard::box(
                   title = span(
                     icon("clock", style = "margin-right: 5px;"),
                     strong("Evolution"),

@@ -3370,24 +3370,19 @@ Hindex_plot <- function(values, type, input) {
     k <- K
   }
 
-  switch(
+  col <- switch(
     measure,
-    h = {
-      m <- 2
-    },
-    g = {
-      m <- 3
-    },
-    m = {
-      m <- 4
-      xx[, m] <- round(xx[, m], 2)
-    },
-    tc = {
-      m <- 5
-    }
+    h = "h_index",
+    g = "g_index",
+    m = "m_index",
+    i10 = "i10_index",
+    tc = "TC"
   )
-  xx <- xx[order(-xx[, m]), ]
-  xx <- xx[1:k, c(1, m)]
+  if (measure == "m") {
+    xx[[col]] <- round(xx[[col]], 2)
+  }
+  xx <- xx[order(-xx[[col]]), ]
+  xx <- xx[1:k, c("Element", col)]
 
   g <- freqPlot(
     xx,

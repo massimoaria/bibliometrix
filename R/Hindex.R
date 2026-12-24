@@ -12,7 +12,7 @@ utils::globalVariables(c("TC", "AUs", "PY", "h_index", "PY_start", "Element"))
 #' i.e for the authors SEMPRONIO TIZIO CAIO and ARIA MASSIMO \code{elements} argument is \code{elements = c("SEMPRONIO TC", "ARIA M")}.
 #' @param sep is the field separator character. This character separates authors in each string of AU column of the bibliographic data frame. The default is \code{sep = ";"}.
 #' @param years is a integer. It indicates the number of years to consider for Hindex calculation. Default is Inf.
-#' @return an object of \code{class} "list". It contains two elements: H is a data frame with h-index, g-index and m-index for each author; CitationList is a list with the bibliographic collection for each author.
+#' @return an object of \code{class} "list". It contains two elements: H is a data frame with h-index, g-index, m-index and i10-index for each author; CitationList is a list with the bibliographic collection for each author.
 #'
 #'
 #' @examples
@@ -93,6 +93,7 @@ Hindex <- function(M, field = "author", elements = NULL, sep = ";", years = Inf)
     reframe(
       h_index = h_calc(TC),
       g_index = g_calc(TC),
+      i10_index = sum(TC >= 10),
       PY_start = min(PY),
       TC = sum(TC),
       NP = length(AUs)
@@ -106,12 +107,12 @@ Hindex <- function(M, field = "author", elements = NULL, sep = ";", years = Inf)
   if (!is.null(elements)) {
     H <- H %>%
       dplyr::filter(Element %in% elements) %>%
-      dplyr::select("Element", "h_index", "g_index", "m_index", "TC", "NP", "PY_start")
+      dplyr::select("Element", "h_index", "g_index", "m_index", "TC", "NP", "PY_start", "i10_index")
 
     df <- df %>% dplyr::filter(AUs %in% elements)
   } else {
     H <- H %>%
-      dplyr::select("Element", "h_index", "g_index", "m_index", "TC", "NP", "PY_start")
+      dplyr::select("Element", "h_index", "g_index", "m_index", "TC", "NP", "PY_start", "i10_index")
   }
 
 

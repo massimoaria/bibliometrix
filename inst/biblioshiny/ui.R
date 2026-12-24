@@ -3428,6 +3428,7 @@ body <- dashboardBody(
                       "H-Index" = "h",
                       "G-Index" = "g",
                       "M-Index" = "m",
+                      "i10-Index" = "i10",
                       "Total Citation" = "tc"
                     ),
                     selected = "h"
@@ -4428,6 +4429,7 @@ body <- dashboardBody(
                       "H-Index" = "h",
                       "G-Index" = "g",
                       "M-Index" = "m",
+                      "i10-Index" = "i10",
                       "Total Citation" = "tc"
                     ),
                     selected = "h"

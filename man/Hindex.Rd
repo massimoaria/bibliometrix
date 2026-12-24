@@ -22,7 +22,7 @@ i.e for the authors SEMPRONIO TIZIO CAIO and ARIA MASSIMO \code{elements} argume
 \item{years}{is a integer. It indicates the number of years to consider for Hindex calculation. Default is Inf.}
 }
 \value{
-an object of \code{class} "list". It contains two elements: H is a data frame with h-index, g-index and m-index for each author; CitationList is a list with the bibliographic collection for each author.
+an object of \code{class} "list". It contains two elements: H is a data frame with h-index, g-index, m-index and i10-index for each author; CitationList is a list with the bibliographic collection for each author.
 }
 \description{
 It calculates the authors' h-index and its variants.

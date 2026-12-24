@@ -103,6 +103,57 @@ test_that("Hindex calcola indici per source con zero citazioni", {
 })
 
 
+test_that("Hindex calcola i10-index per autore e source", {
+  M <- data.frame(
+    AU = c("SMITH J", "SMITH J", "SMITH J", "SMITH J", "SMITH J", "DOE J"),
+    TC = c(25, 10, 9, 10, 0, 3),
+    PY = c(2020L, 2021L, 2022L, 2023L, 2024L, 2024L),
+    SO = c("JOURNAL A", "JOURNAL A", "JOURNAL A", "JOURNAL B", "JOURNAL B", "JOURNAL B"),
+    stringsAsFactors = FALSE
+  )
+  H <- Hindex(M, field = "author")
+  smith <- H$H[H$H$Element == "SMITH J", ]
+  expect_equal(smith$i10_index, 3)
+  doe <- H$H[H$H$Element == "DOE J", ]
+  expect_equal(doe$i10_index, 0)
+
+  # existing indices and column order are unchanged; i10 is appended last
+  expect_equal(smith$h_index, 4L)
+  expect_equal(smith$g_index, 5L)
+  today <- as.numeric(format(Sys.Date(), "%Y"))
+  expect_equal(smith$m_index, 4 / (today - 2020 + 1))
+  expect_equal(smith$TC, 54)
+  expect_equal(smith$NP, 5)
+  expect_equal(
+    names(H$H),
+    c("Element", "h_index", "g_index", "m_index", "TC", "NP", "PY_start", "i10_index")
+  )
+
+  Hs <- Hindex(M, field = "source")
+  ja <- Hs$H[Hs$H$Element == "JOURNAL A", ]
+  expect_equal(ja$i10_index, 2)
+})
+
+test_that("Hindex i10-index respects the years window and drops NA citations", {
+  today <- as.integer(format(Sys.Date(), "%Y"))
+  M <- data.frame(
+    AU = c("SMITH J", "SMITH J", "SMITH J"),
+    TC = c(20, 20, NA),
+    PY = c(today, today - 10L, today),
+    SO = c("JOURNAL A", "JOURNAL A", "JOURNAL A"),
+    stringsAsFactors = FALSE
+  )
+  H <- Hindex(M, field = "author", years = 5)
+  smith <- H$H[H$H$Element == "SMITH J", ]
+  expect_equal(smith$i10_index, 1)
+  expect_equal(smith$NP, 1)
+
+  Hall <- Hindex(M, field = "author")
+  smith_all <- Hall$H[Hall$H$Element == "SMITH J", ]
+  expect_equal(smith_all$i10_index, 2)
+  expect_equal(smith_all$NP, 2)
+})
+
 test_that("a doubled DOI tag no longer hides a local citation", {
   skip_if_not_installed("bibliometrixData")
   # WoS exports some references as "V0027, P00164, DOI DOI 10.1111/BEER.12177": the text

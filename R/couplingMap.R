@@ -345,10 +345,18 @@ labeling <- function(M, df_lab, term, n, n.labels, analysis, ngrams) {
       WF <- cocMatrix(M, Field = term, short = TRUE)
       WA <- cocMatrix(M, Field = "AU", n = n, short = TRUE)
       AF <- (crossprod(WA, WF))
-      A <- apply(AF, 1, function(x) {
-        paste(rep(names(x)[x > 0], x[x > 0]), collapse = ";")
-      })
-      A <- data.frame(AU = names(A), words = A)
+      # terms of each author, repeated by frequency, from the non-zero cells only
+      nz <- Matrix::summary(AF)
+      nz <- nz[nz$x > 0, ]
+      nz <- nz[order(nz$i, nz$j), ]
+      terms <- split(
+        rep(colnames(AF)[nz$j], nz$x),
+        factor(rep(nz$i, nz$x), levels = seq_len(nrow(AF)))
+      )
+      A <- data.frame(
+        AU = rownames(AF),
+        words = vapply(terms, paste, character(1), collapse = ";", USE.NAMES = FALSE)
+      )
       names(A)[2] <- term
       df <- left_join(df_lab, A, by = c("authors" = "AU"))
     },

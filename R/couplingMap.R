@@ -314,28 +314,42 @@ network <- function(M, analysis, field, stemming, n, cluster, community.repulsio
   )
 
   # delete empty vertices
-  NetMatrix <- NetMatrix[nchar(colnames(NetMatrix)) != 0, nchar(colnames(NetMatrix)) != 0]
+  named <- nchar(colnames(NetMatrix)) != 0
+  NetMatrix <- NetMatrix[named, named, drop = FALSE]
 
-  if (nrow(NetMatrix) > 0) {
-    Net <- networkPlot(NetMatrix,
-      normalize = "salton", normalize.clusters = FALSE, n = n, Title = paste("Coupling network of ", analysis, " using ", field, sep = ""), type = "auto",
-      labelsize = 2, halo = F, cluster = cluster, remove.isolates = TRUE, community.repulsion = community.repulsion,
-      remove.multiple = FALSE, noloops = TRUE, weighted = TRUE, label.cex = T, edgesize = 5,
-      size = 1, edges.min = 1, label.n = n, verbose = FALSE
+  if (nrow(NetMatrix) < 2) {
+    stop("couplingMap(): at least two ", analysis, " are needed to measure their coupling, ",
+      "but only ", nrow(NetMatrix), " can be analysed in this collection",
+      call. = FALSE
     )
-  } else {
-    cat("\n\nNetwork matrix is empty!\nThe analysis cannot be performed\n\n")
-    return()
   }
+
+  Net <- networkPlot(NetMatrix,
+    normalize = "salton", normalize.clusters = FALSE, n = n, Title = paste("Coupling network of ", analysis, " using ", field, sep = ""), type = "auto",
+    labelsize = 2, halo = F, cluster = cluster, remove.isolates = TRUE, community.repulsion = community.repulsion,
+    remove.multiple = FALSE, noloops = TRUE, weighted = TRUE, label.cex = T, edgesize = 5,
+    size = 1, edges.min = 1, label.n = n, verbose = FALSE
+  )
 
   return(Net)
 }
 
 ## cluster labeling
 labeling <- function(M, df_lab, term, n, n.labels, analysis, ngrams) {
+  field <- term
+  # no term to choose from: the map is still valid, only its labels are missing
+  no_label <- function() {
+    warning("couplingMap(): no term in the field ", field, " to label the clusters with",
+      call. = FALSE
+    )
+    rep("no_label", length(unique(df_lab$Cluster)))
+  }
   if (term %in% c("TI", "AB")) {
     M <- termExtraction(M, Field = term, ngrams = ngrams, verbose = FALSE)
     term <- paste(term, "_TM", sep = "")
+  }
+  if (!any(nzchar(trimws(M[[term]])) & !is.na(M[[term]]))) {
+    return(no_label())
   }
   switch(analysis,
     documents = {
@@ -343,6 +357,10 @@ labeling <- function(M, df_lab, term, n, n.labels, analysis, ngrams) {
     },
     authors = {
       WF <- cocMatrix(M, Field = term, short = TRUE)
+      # no term occurs in two documents: cocMatrix() gives NA or no columns
+      if (!inherits(WF, "Matrix") || ncol(WF) == 0) {
+        return(no_label())
+      }
       WA <- cocMatrix(M, Field = "AU", n = n, short = TRUE)
       AF <- (crossprod(WA, WF))
       # terms of each author, repeated by frequency, from the non-zero cells only
@@ -369,6 +387,9 @@ labeling <- function(M, df_lab, term, n, n.labels, analysis, ngrams) {
   # w <- character(length(clusters))
   df$SR <- df[, 1]
   tab_global <- tableTag(df, term)
+  if (length(tab_global) == 0) {
+    return(no_label())
+  }
   tab_global <- data.frame(label = names(tab_global), tot = as.numeric(tab_global), n = nrow(M))
 
   df <- df %>%

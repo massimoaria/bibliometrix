@@ -175,12 +175,14 @@ biblioNetwork <-
 
 
     # delete empty vertices
-    NetMatrix <- NetMatrix[nchar(colnames(NetMatrix)) != 0, nchar(colnames(NetMatrix)) != 0]
+    # drop = FALSE: a network of one item is still a matrix
+    named <- nchar(colnames(NetMatrix)) != 0
+    NetMatrix <- NetMatrix[named, named, drop = FALSE]
 
     # short label for scopus references
     if (network == "references" & M$DB[1] == "SCOPUS") {
       ind <- which(regexpr("[A-Za-z]", substr(colnames(NetMatrix), 1, 1)) == 1)
-      NetMatrix <- NetMatrix[ind, ind]
+      NetMatrix <- NetMatrix[ind, ind, drop = FALSE]
     }
     if (network == "references" & isTRUE(shortlabel)) {
       LABEL <- labelShort(NetMatrix, db = tolower(M$DB[1]))

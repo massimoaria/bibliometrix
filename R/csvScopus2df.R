@@ -82,39 +82,60 @@ csvScopus2df <- function(file) {
 }
 
 
-#' Fix author separators in new Scopus CSV reference format
+#' Fix author separators in Scopus CSV references
 #'
-#' In the new Scopus CSV format, both author separators and reference
-#' separators use ";". This function replaces ";" between authors within
-#' each reference with "," so that ";" only separates different references.
+#' Scopus exports cited references in more than one layout. In the most recent
+#' one the year closes the reference and ";" separates both the co-authors and
+#' the references ("SMITH J.; DOE A., TITLE, JOURNAL, 12, (2015); ..."). In the
+#' others ("SMITH, J., DOE, A., TITLE (2015) JOURNAL, 12; ...") ";" only
+#' separates references. This function replaces ";" with "," inside a reference,
+#' so that the remaining ";" always separate references.
+#'
+#' A piece made only of an author name always belongs to the next piece. Where
+#' the year closes the references, a piece without a final year ends a reference
+#' only if the next one starts with an author name: otherwise the ";" is taken
+#' as part of a title.
 #'
 #' @param cr_vec Character vector of CR strings
 #' @return Character vector with fixed separators
 #' @noRd
 fix_scopus_author_separator <- function(cr_vec) {
-  is_new_format <- grepl("\\(\\d{4}\\)", cr_vec)
+  todo <- which(!is.na(cr_vec) & grepl(";", cr_vec, fixed = TRUE))
+  if (length(todo) == 0) return(cr_vec)
 
-  cr_vec[is_new_format] <- vapply(
-    cr_vec[is_new_format],
-    function(cr) {
-      if (is.na(cr) || nchar(trimws(cr)) == 0) return(cr)
+  pieces <- strsplit(cr_vec[todo], ";", fixed = TRUE)
+  doc <- rep(seq_along(pieces), lengths(pieces))
+  piece <- trimws(unlist(pieces))
+  keep <- nzchar(piece)
+  doc <- doc[keep]
+  piece <- piece[keep]
+  if (length(piece) == 0) return(cr_vec)
 
-      # Split on reference boundaries: (YYYY) followed by ;
-      cr_split <- gsub("\\((\\d{4})\\)\\s*;\\s*", "(\\1)|||", cr)
-      refs <- unlist(strsplit(cr_split, "\\|\\|\\|"))
-      refs <- trimws(refs)
-
-      # Within each reference, replace ";" (author separator) with ","
-      refs <- vapply(refs, function(ref) {
-        gsub(";", ",", ref)
-      }, character(1), USE.NAMES = FALSE)
-
-      # Rejoin references with ";"
-      paste(refs, collapse = "; ")
-    },
-    character(1),
-    USE.NAMES = FALSE
+  # "SMITH J.", "VAN DER BERG J.-P.", "Et al."
+  author <- paste0(
+    "^(?:(?:(?:\\p{Lu}|d['\u2019])[\\p{L}'\u2019-]*|de|del|della|der|den|di|da|dos|du|la|le|van|von|ten|ter|el|al|bin|y)\\s+){1,5}",
+    "(?:\\p{Lu}\\p{Ll}?\\.[ -]?)+"
   )
+  is_author <- grepl(paste0(author, "$"), piece, perl = TRUE) |
+    grepl("^et al\\.?$", piece, ignore.case = TRUE)
+  starts_with_author <- is_author | grepl(paste0(author, ","), piece, perl = TRUE)
+  has_year <- grepl("\\(\\d{4}\\)", piece)
+  ends_with_year <- grepl("\\(\\d{4}\\)$", piece)
+
+  # layout of each document: does the year close the references?
+  n_doc <- length(pieces)
+  year_last <- (tabulate(doc[ends_with_year], n_doc) * 2 > tabulate(doc[has_year], n_doc))[doc]
+
+  n <- length(piece)
+  next_starts <- c(starts_with_author[-1], FALSE)
+  ends_ref <- ends_with_year | !year_last |
+    (grepl(",", piece, fixed = TRUE) & next_starts)
+  ends_ref <- ends_ref & !is_author
+
+  last_of_doc <- c(doc[-1] != doc[-n], TRUE)
+  glue <- ifelse(last_of_doc, "", ifelse(ends_ref, "; ", ", "))
+  fixed <- vapply(split(paste0(piece, glue), doc), paste, character(1), collapse = "")
+  cr_vec[todo[as.integer(names(fixed))]] <- unname(fixed)
 
   cr_vec
 }

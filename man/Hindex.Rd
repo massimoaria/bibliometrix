@@ -19,7 +19,7 @@ i.e for the authors SEMPRONIO TIZIO CAIO and ARIA MASSIMO \code{elements} argume
 
 \item{sep}{is the field separator character. This character separates authors in each string of AU column of the bibliographic data frame. The default is \code{sep = ";"}.}
 
-\item{years}{is a integer. It indicates the number of years to consider for Hindex calculation. Default is Inf.}
+\item{years}{is a integer. It indicates the number of years to consider for Hindex calculation. Default is Inf. The window selects the documents by publication year and uses all their citations, so the i10-index it gives is not the 5-year i10-index of Google Scholar, which counts the citations received in the last five years.}
 }
 \value{
 an object of \code{class} "list". It contains two elements: H is a data frame with h-index, g-index, m-index and i10-index for each author; CitationList is a list with the bibliographic collection for each author.

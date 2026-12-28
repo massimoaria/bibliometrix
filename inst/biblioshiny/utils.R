@@ -3384,13 +3384,16 @@ Hindex_plot <- function(values, type, input) {
   xx <- xx[order(-xx[[col]]), ]
   xx <- xx[1:k, c("Element", col)]
 
+  # the i10-index is written with a lowercase i
+  label <- if (measure == "i10") "i10" else toupper(measure)
+
   g <- freqPlot(
     xx,
     x = 2,
     y = 1,
     textLaby = xn,
-    textLabx = paste("Impact Measure:", toupper(measure)),
-    title = paste(title, "by", toupper(measure), "index"),
+    textLabx = paste("Impact Measure:", label),
+    title = paste(title, "by", label, "index"),
     values
   )
 

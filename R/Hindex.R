@@ -11,7 +11,7 @@ utils::globalVariables(c("TC", "AUs", "PY", "h_index", "PY_start", "Element"))
 #' "author", the argument has the form C("SURNAME1 N","SURNAME2 N",...), in other words, for each author: surname and initials separated by one blank space. If elements=NULL, the function calculates impact indices for all elements contained in the data frame.
 #' i.e for the authors SEMPRONIO TIZIO CAIO and ARIA MASSIMO \code{elements} argument is \code{elements = c("SEMPRONIO TC", "ARIA M")}.
 #' @param sep is the field separator character. This character separates authors in each string of AU column of the bibliographic data frame. The default is \code{sep = ";"}.
-#' @param years is a integer. It indicates the number of years to consider for Hindex calculation. Default is Inf.
+#' @param years is a integer. It indicates the number of years to consider for Hindex calculation. Default is Inf. The window selects the documents by publication year and uses all their citations, so the i10-index it gives is not the 5-year i10-index of Google Scholar, which counts the citations received in the last five years.
 #' @return an object of \code{class} "list". It contains two elements: H is a data frame with h-index, g-index, m-index and i10-index for each author; CitationList is a list with the bibliographic collection for each author.
 #'
 #'

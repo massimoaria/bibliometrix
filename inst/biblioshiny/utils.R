@@ -3370,32 +3370,30 @@ Hindex_plot <- function(values, type, input) {
     k <- K
   }
 
-  switch(
+  col <- switch(
     measure,
-    h = {
-      m <- 2
-    },
-    g = {
-      m <- 3
-    },
-    m = {
-      m <- 4
-      xx[, m] <- round(xx[, m], 2)
-    },
-    tc = {
-      m <- 5
-    }
+    h = "h_index",
+    g = "g_index",
+    m = "m_index",
+    i10 = "i10_index",
+    tc = "TC"
   )
-  xx <- xx[order(-xx[, m]), ]
-  xx <- xx[1:k, c(1, m)]
+  if (measure == "m") {
+    xx[[col]] <- round(xx[[col]], 2)
+  }
+  xx <- xx[order(-xx[[col]]), ]
+  xx <- xx[1:k, c("Element", col)]
+
+  # the i10-index is written with a lowercase i
+  label <- if (measure == "i10") "i10" else toupper(measure)
 
   g <- freqPlot(
     xx,
     x = 2,
     y = 1,
     textLaby = xn,
-    textLabx = paste("Impact Measure:", toupper(measure)),
-    title = paste(title, "by", toupper(measure), "index"),
+    textLabx = paste("Impact Measure:", label),
+    title = paste(title, "by", label, "index"),
     values
   )
 

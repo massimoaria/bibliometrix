@@ -174,8 +174,8 @@ multiplexClusters <- function(mc,
     contingency = lt$contingency, residuals = lt$residuals,
     membership = data.frame(node = mc$nodes$node, root = mR, theme = mT, stringsAsFactors = FALSE),
     plane = mpClusterPlane(UR, UT, mR, roots),
-    NMI = igraph::compare(mR[both], mT[both], method = "nmi"),
-    ARI = igraph::compare(mR[both], mT[both], method = "adjusted.rand"),
+    NMI = igraph::compare(mR[both], mT[both], "nmi"),
+    ARI = igraph::compare(mR[both], mT[both], "adjusted.rand"),
     unclustered = c(roots = sum(is.na(mR)), themes = sum(is.na(mT))),
     agreement = c(roots = cR$agreement, themes = cT$agreement),
     consensus = data.frame(
@@ -324,7 +324,7 @@ mpClusterLayer <- function(g, algorithm = "louvain", resolution = 1, seed = 1234
         break
       }
       keep <- together >= 0.5
-      h <- igraph::subgraph_from_edges(h, which(keep), delete.vertices = FALSE)
+      h <- igraph::delete_edges(h, which(!keep))
       igraph::E(h)$weight <- together[keep]
     }
     # without unanimity after max.iter iterations, the first run of the last
@@ -349,7 +349,7 @@ mpDropSmall <- function(memb, min.size) {
 mpMeanARI <- function(runs) {
   if (length(runs) < 2) return(1)
   ij <- utils::combn(length(runs), 2)
-  mean(apply(ij, 2, function(p) igraph::compare(runs[[p[1]]], runs[[p[2]]], method = "adjusted.rand")))
+  mean(apply(ij, 2, function(p) igraph::compare(runs[[p[1]]], runs[[p[2]]], "adjusted.rand")))
 }
 
 # the features that characterise each cluster: frequent in the cluster and

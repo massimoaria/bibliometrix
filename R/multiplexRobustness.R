@@ -104,7 +104,7 @@ multiplexRobustness <- function(mc, k = c(5, 20), verbose = TRUE) {
   }
   ari <- function(a, b) {
     ok <- !is.na(a) & !is.na(b)
-    if (sum(ok) < 2) NA_real_ else igraph::compare(a[ok], b[ok], method = "adjusted.rand")
+    if (sum(ok) < 2) NA_real_ else igraph::compare(a[ok], b[ok], "adjusted.rand")
   }
 
   L <- vapply(alt, link_persists, logical(nrow(cl$links)))

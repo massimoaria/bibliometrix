@@ -191,10 +191,14 @@ biblioAnalysis <- function(M, sep = ";") {
       }
     })) # fractional frequencies
     AFF <- trim.leading(unlist(listAFF)) # delete spaces
-    Affiliation <- tableSort(table(AFF))
-    Affiliation_frac <- aggregate(fracAFF, by = list(AFF), "sum")
-    names(Affiliation_frac) <- c("Affiliation", "Frequency")
-    Affiliation_frac <- Affiliation_frac[order(-Affiliation_frac$Frequency), ]
+    # C1 may hold addresses in which no institution is recognised: AU_UN is then
+    # NA in every document and the affiliations stay NULL, as when C1 is missing
+    if (!all(is.na(AFF))) {
+      Affiliation <- tableSort(table(AFF))
+      Affiliation_frac <- aggregate(fracAFF, by = list(AFF), "sum")
+      names(Affiliation_frac) <- c("Affiliation", "Frequency")
+      Affiliation_frac <- Affiliation_frac[order(-Affiliation_frac$Frequency), ]
+    }
 
     # First Affiliation
     FAffiliation <- lapply(listAFF, function(l) l[1])

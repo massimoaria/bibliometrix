@@ -17,7 +17,13 @@ bibliolatam fail.
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes
+0 errors | 0 warnings | 0 notes locally.
+
+win-builder (R-devel) gives 1 NOTE about two possibly invalid URLs. Both are valid
+and answer in a browser; the servers reject automated requests:
+
+* https://api.crossref.org/works (status 429, Too Many Requests)
+* https://www.cochranelibrary.com/ (status 419)
 
 ## Reverse dependencies
 

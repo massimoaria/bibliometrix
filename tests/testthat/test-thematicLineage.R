@@ -40,7 +40,7 @@ test_that("themes are the Louvain communities of the association-strength networ
   m_got <- setNames(got$membership, got$names)
   expect_true(all(D[names(m_got)] >= mf))
   expect_setequal(names(m_ref), names(m_got))
-  expect_equal(igraph::compare(m_ref[names(m_got)], m_got, method = "nmi"), 1)
+  expect_equal(igraph::compare(m_ref[names(m_got)], m_got, "nmi"), 1)
 })
 
 test_that("Cluster_PageRank is the PageRank within the cluster subgraph of the counts", {

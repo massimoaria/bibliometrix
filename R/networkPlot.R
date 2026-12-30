@@ -130,7 +130,7 @@ networkPlot <-
 
     if (!is.null(normalize)) {
       S <- normalizeSimilarity(NetMatrix, type = normalize)
-      bsk.S <- graph_from_adjacency_matrix(S, mode = "undirected", weighted = T)
+      bsk.S <- graphFromSymmetric(S, weighted = TRUE)
     }
 
     ## legacy with version <1.9.4
@@ -144,12 +144,7 @@ networkPlot <-
     }
 
     # Create igraph object
-    bsk.network <-
-      graph_from_adjacency_matrix(
-        NetMatrix,
-        mode = "undirected",
-        weighted = weighted
-      )
+    bsk.network <- graphFromSymmetric(NetMatrix, weighted = weighted)
 
     # vertex labels
     V(bsk.network)$name <- colnames(NetMatrix)
@@ -214,19 +209,10 @@ networkPlot <-
     if (edges.min > 1) {
       remove.multiple <- FALSE
     }
-    bsk.network <-
-      simplify(
-        bsk.network,
-        remove.multiple = remove.multiple,
-        remove.loops = noloops
-      )
+    # (by position: igraph 3.0.0 renames remove.multiple and remove.loops)
+    bsk.network <- simplify(bsk.network, remove.multiple, noloops)
     if (!isTRUE(bsk.S)) {
-      bsk.S <-
-        simplify(
-          bsk.S,
-          remove.multiple = remove.multiple,
-          remove.loops = noloops
-        )
+      bsk.S <- simplify(bsk.S, remove.multiple, noloops)
     }
 
     ### graph to write in pajek format ###
@@ -238,10 +224,7 @@ networkPlot <-
     # Clustering
     # if (type != "vosviewer") {
     ## Edge size
-    E(bsk.network)$num <- E(bsk.save)$num <- count_multiple(
-      bsk.network,
-      eids = E(bsk.network)
-    )
+    E(bsk.network)$num <- E(bsk.save)$num <- count_multiple(bsk.network)
     if (is.null(weighted)) {
       E(bsk.save)$weight <- E(bsk.save)$num
     }
@@ -735,4 +718,19 @@ colourEdgesByCommunity <- function(bsk.network) {
   E(bsk.network)$lty <- 1
   E(bsk.network)$lty[E(bsk.network)$color == "gray70"] <- 5
   bsk.network
+}
+
+# Undirected graph of a symmetric co-occurrence matrix, whose diagonal holds the
+# frequency of each item: a diagonal value d gives d self-loops (or one loop of
+# weight d). igraph 3.0.0 reads d as d/2 loops unless loops = "once", an
+# argument igraph 2.x does not have: there the same reading is diag = TRUE,
+# deprecated from igraph 3.1.0 (#759).
+graphFromSymmetric <- function(A, weighted = NULL) {
+  args <- list(quote(A), mode = "undirected", weighted = weighted)
+  if ("loops" %in% names(formals(igraph::graph_from_adjacency_matrix))) {
+    args$loops <- "once"
+  } else {
+    args$diag <- TRUE
+  }
+  do.call("graph_from_adjacency_matrix", args)
 }

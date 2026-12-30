@@ -366,3 +366,18 @@ test_that("networkPlot degree counts off-diagonal co-occurrences, not the diagon
     cluster = "none", verbose = FALSE, seed = 1)
   expect_setequal(igraph::V(np4$graph)$name, c("a", "b", "c"))
 })
+
+# igraph 3.0.0 legge la diagonale di una matrice non orientata come il doppio
+# dei self-loop: errore se dispari, loop dimezzati (in silenzio) se pari (#759).
+
+test_that("the diagonal is read as the number of loops with every igraph version", {
+  nm <- c("a", "b", "c")
+  A <- matrix(c(4, 1, 2, 1, 6, 0, 2, 0, 3), 3, dimnames = list(nm, nm))
+  for (X in list(A, Matrix::Matrix(A, sparse = TRUE))) {
+    g <- graphFromSymmetric(X)
+    expect_equal(sum(igraph::which_loop(g)), 13)
+    expect_equal(unname(igraph::degree(g)), unname(rowSums(A) + diag(A)))
+    w <- graphFromSymmetric(X, weighted = TRUE)
+    expect_equal(sort(igraph::E(w)$weight[igraph::which_loop(w)]), c(3, 4, 6))
+  }
+})

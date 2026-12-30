@@ -378,3 +378,16 @@ test_that("summary di management resta uguale con k = 10", {
     expect_false(any(col_text(s[[tab]][[1]]) %in% c("NA", "")), label = tab)
   }
 })
+
+test_that("biblioAnalysis works when no institution is recognised in C1", {
+  data(management, package = "bibliometrixData")
+  M <- management[1:20, ]
+  M$C1 <- "Somewhere, Brazil"
+  M$RP <- NA
+  M <- M[, setdiff(names(M), c("C3", "AU_UN", "AU1_UN", "AU_CO", "AU1_CO"))]
+  res <- biblioAnalysis(M)
+  expect_null(res$Affiliations)
+  expect_null(res$Aff_frac)
+  expect_equal(res$Articles, 20)
+  expect_no_error(capture.output(summary(res, k = 5, pause = FALSE)))
+})

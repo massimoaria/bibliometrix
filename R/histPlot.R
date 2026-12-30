@@ -137,8 +137,8 @@ histPlot <- function(histResults, n = 20, size = 5, labelsize = 5, remove.isolat
   Years <- as.numeric(unlist(stringi::stri_extract_all_regex(unlist(RR), "[[:digit:]]{4}$")))
   V(bsk.network)$years <- Years
 
-  # Remove loops
-  bsk.network <- igraph::simplify(bsk.network, remove.multiple = T, remove.loops = T)
+  # Remove loops and multiple edges
+  bsk.network <- igraph::simplify(bsk.network)
 
 
   # define network layout

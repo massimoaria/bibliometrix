@@ -4643,6 +4643,8 @@ countrycollaboration_plotly <- function(
   M <- metaTagExtraction(M, "AU_CO")
   net <- biblioNetwork(M, analysis = "collaboration", network = "countries")
   CO <- data.frame(Tab = rownames(net), Freq = diag(net))
+  # only the links between different countries are drawn
+  Matrix::diag(net) <- 0
   bsk.network <- igraph::graph_from_adjacency_matrix(net, mode = "undirected")
   COedges <- as.data.frame(igraph::ends(
     bsk.network,
@@ -4774,6 +4776,8 @@ countrycollaboration <- function(M, label, edgesize, min.edges, values) {
   M <- metaTagExtraction(M, "AU_CO")
   net <- biblioNetwork(M, analysis = "collaboration", network = "countries")
   CO <- data.frame(Tab = rownames(net), Freq = diag(net))
+  # only the links between different countries are drawn
+  Matrix::diag(net) <- 0
   bsk.network <- igraph::graph_from_adjacency_matrix(net, mode = "undirected")
   COedges <- as.data.frame(igraph::ends(
     bsk.network,

@@ -33,14 +33,14 @@
 networkStat <- function(object, stat = "network", type = "degree") {
   if (!inherits(object, "igraph")) {
     # Create igraph object
-    net <- graph_from_adjacency_matrix(object, mode = "undirected", weighted = NULL)
+    net <- graphFromSymmetric(object)
     V(net)$id <- colnames(object)
   } else {
     net <- object
     V(net)$id <- V(net)$name
   }
 
-  net <- simplify(net, remove.loops = T)
+  net <- simplify(net)
 
   ### network statistics
   networkSize <- vcount(net)
@@ -81,7 +81,7 @@ networkStat <- function(object, stat = "network", type = "degree") {
       NCB <- centr_betw(net, directed = F, normalized = T)$centralization
     },
     eigenvector = { # Eigenvector (centrality proportional to the sum of connection centralities)
-      NCE <- centr_eigen(net, directed = F, normalized = T)$centralization
+      NCE <- centr_eigen(net, normalized = T)$centralization
     },
     pagerank = {
       NCD <- centr_degree(net, mode = "all", normalized = T)$centralization
@@ -120,28 +120,27 @@ networkStat <- function(object, stat = "network", type = "degree") {
         # The simplest way to quantify a node'simportance is to consider the number of nodes it is incident with,
         # with high numbers interpreted to be of higher importance.
         # standardized index is: Ei/(N-1)
-        DC <- degree(net, v = V(net), mode = c("all"), loops = TRUE, normalized = TRUE)
+        DC <- degree(net, mode = c("all"), loops = TRUE, normalized = TRUE)
       },
       closeness = {
         # Closeness centrality.
         # Nodes can also be indexed by con-sidering their geodesic distance to each other.
-        CC <- suppressWarnings(closeness(net, vids = V(net), mode = c("all"), normalized = TRUE))
+        CC <- suppressWarnings(closeness(net, mode = c("all"), normalized = TRUE))
       },
       betweenness = {
         # Betweenness centrality.
         # Another way to gauge a node's influence is to consider its role in linking other nodes together in the network.
-        BC <- betweenness(net, v = V(net), directed = FALSE, weights = NULL, normalized = TRUE)
+        BC <- betweenness(net, directed = FALSE, weights = NULL, normalized = TRUE)
       },
       eigenvector = {
         # Eigenvector centrality.
         # Eigenvector centrality is another measure of centrality.
         # The eigenvector centrality ofeach node can be found by computing the leading
-        EC <- eigen_centrality(net, directed = FALSE, weights = NULL)$vector
+        EC <- eigen_centrality(net, weights = NULL)$vector
       },
       pagerank = {
         # PageRank ranking of vertices
         PR <- page_rank(net,
-          algo = c("prpack"), vids = V(net),
           directed = FALSE, damping = 0.85, personalized = NULL, weights = NULL,
           options = NULL
         )$vector
@@ -160,12 +159,11 @@ networkStat <- function(object, stat = "network", type = "degree") {
         AS <- hits_scores(net, weights = NA)$authority
       },
       all = {
-        DC <- degree(net, v = V(net), mode = c("all"), loops = TRUE, normalized = TRUE)
-        CC <- suppressWarnings(closeness(net, vids = V(net), mode = c("all"), normalized = TRUE))
-        BC <- betweenness(net, v = V(net), directed = FALSE, weights = NULL, normalized = TRUE)
-        EC <- eigen_centrality(net, directed = FALSE, weights = NULL)$vector
+        DC <- degree(net, mode = c("all"), loops = TRUE, normalized = TRUE)
+        CC <- suppressWarnings(closeness(net, mode = c("all"), normalized = TRUE))
+        BC <- betweenness(net, directed = FALSE, weights = NULL, normalized = TRUE)
+        EC <- eigen_centrality(net, weights = NULL)$vector
         PR <- page_rank(net,
-          algo = c("prpack"), vids = V(net),
           directed = FALSE, damping = 0.85, personalized = NULL, weights = NULL,
           options = NULL
         )$vector

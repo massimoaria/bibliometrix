@@ -522,8 +522,7 @@ thematicMap <- function(
       ind <- which(V(Net$graph)$color == i)
       gcl[[i]] <- induced_subgraph(
         graph = Net$graph,
-        vids = ind,
-        impl = "create_from_scratch"
+        ind
       )
     }
   } else {
